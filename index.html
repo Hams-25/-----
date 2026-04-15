@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة إبـصـار | Ebsar System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #010409;
+            --accent-blue: #38bdf8;
+            --glow-blue: rgba(56, 189, 248, 0.4);
+            --dark-panel: rgba(13, 17, 23, 0.9);
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: var(--main-bg); color: white;
+            font-family: 'Cairo', sans-serif; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+        .main-ui {
+            position: relative; z-index: 10; text-align: center;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* تنسيق الشعار كما في الصورة */
+        .logo-wrapper { position: relative; margin-bottom: 30px; }
+        .logo-wrapper img {
+            width: 140px; height: 140px; border-radius: 50%;
+            border: 1px solid var(--accent-blue);
+            box-shadow: 0 0 40px var(--glow-blue);
+        }
+        
+        /* ملصق "متصل بخوادم الأمن القومي" */
+        .connection-tag {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 20px; padding: 4px 15px;
+            font-size: 0.75rem; color: #cbd5e1; margin-top: -10px;
+            position: relative; display: inline-block; z-index: 11;
+        }
+
+        h1 { 
+            font-size: 3.5rem; font-weight: 700; margin: 20px 0 5px 0;
+            text-shadow: 0 0 30px var(--glow-blue);
+        }
+        
+        .v-tag { 
+            color: var(--accent-blue); font-weight: bold; 
+            letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 40px;
+        }
+
+        /* لوحة التحكم المطابقة للصورة */
+        .control-panel {
+            background: var(--dark-panel);
+            padding: 35px; border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            width: 400px; box-shadow: 0 15px 45px rgba(0,0,0,0.9);
+        }
+
+        select {
+            width: 100%; padding: 14px; background: #0d1117;
+            border: 1px solid #30363d; color: #8b949e;
+            border-radius: 6px; margin-bottom: 25px; font-family: 'Cairo';
+            text-align: center; cursor: pointer; appearance: none;
+        }
+
+        .activate-btn {
+            width: 100%; padding: 14px; border: none; border-radius: 6px;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: white; font-weight: bold; font-size: 1.1rem;
+            cursor: pointer; transition: 0.3s;
+        }
+        .activate-btn:hover { filter: brightness(1.1); box-shadow: 0 0 20px var(--glow-blue); }
+
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="main-ui">
+        <div class="logo-wrapper">
+            <img src="image.png" alt="Ebsar Logo">
+        </div>
+        <div class="connection-tag">• متصل بخوادم الأمن القومي</div>
+
+        <h1>منظومة إبـصـار</h1>
+        <div class="v-tag">LIVE CYBER MONITORING v1.0</div>
+
+        <div class="control-panel">
+            <select id="regionSelect">
+                <option value="">-- تحديد نطاق الرصد --</option>
+                <option value="south">المنطقة الجنوبية (نشط)</option>
+                <option value="central">المنطقة الوسطى</option>
+            </select>
+            <button class="activate-btn" onclick="activateProtocol()">تفعيل بروتوكول الرصد</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#38bdf8" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3 },
+                "size": { "value": 2 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#38bdf8", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1.5 }
+            }
+        });
+
+        function activateProtocol() {
+            alert("تم تفعيل بروتوكول الرصد للنطاق المحدد.");
+        }
+    </script>
+</body>
+</html>
